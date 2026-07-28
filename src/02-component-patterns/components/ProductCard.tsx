@@ -1,6 +1,6 @@
 import { createContext, CSSProperties, ReactElement } from 'react';
 import { useProduct } from '../hooks/useProduct';
-import {  onChangeArgs, Product, ProductContextProps } from '../interfaces/InterfacesProduct';
+import { InitialValues, onChangeArgs, Product, ProductCardHandlers, ProductContextProps } from '../interfaces/InterfacesProduct';
 import styles from '../styles/styles.module.css'
 
 
@@ -9,21 +9,25 @@ const { Provider } = ProductContext;
 
 export interface Props {
     product: Product;
-    children?: ReactElement | ReactElement[]; 
+    //children?: ReactElement | ReactElement[]; 
+    children: ( args: ProductCardHandlers ) => JSX.Element;
     className?: string;
     style?: CSSProperties;
     onChange?: ( args: onChangeArgs) => void;
     value?: number;
+    initialValues?: InitialValues
 }
 
-export const ProductCard = ( { children, product, className, style , onChange, value} : Props ) => {
+export const ProductCard = ( { children, product, className, style , onChange, value, initialValues} : Props ) => {
 
-    const {counter, increaseBy } = useProduct( {onChange , product, value})
+    const {counter, increaseBy, maxCount, isMaxCountReached , reset} 
+    = useProduct( {onChange , product, value, initialValues})
 
   return (
     <Provider value={{
         counter,
         increaseBy,
+        maxCount,
         product
     }}>
 
@@ -31,7 +35,15 @@ export const ProductCard = ( { children, product, className, style , onChange, v
         style={ style }
     >
 
-        {children}
+        { children({
+            count: counter,
+            isMaxCountReached,
+            maxCount: initialValues?.maxCount,
+            product,
+            increaseBy,
+            reset,
+        })
+        }
        
        {/*<ProductImage img={product.img}/>
         
