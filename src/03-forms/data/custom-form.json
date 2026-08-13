@@ -1,0 +1,69 @@
+[
+    {
+        "type": "input",
+        "name": "firstName",
+        "placeholder": "Ingrese Nombre",
+        "label": "First Name",
+        "value": "",
+        "validations": [
+            {
+                "type": "required"
+            },
+            {
+                "type": "minLength",
+                "value": 5
+            }
+        ]
+    },
+    {
+        "type": "input",
+        "name": "lastName",
+        "placeholder": "Ingrese Apellido",
+        "label": "Last Name",
+        "value": "",
+        "validations": [
+            {
+                "type": "required"
+            }
+        ]
+    },
+    {
+        "type": "email",
+        "name": "email",
+        "placeholder": "Ingrese Email",
+        "label": "Email",
+        "value": "",
+        "validations": [
+            {
+                "type": "required"
+            },
+            {
+                "type": "email"
+            }
+        ]
+    },
+    {
+        "type": "select",
+        "name": "favoriteGame",
+        "label": "Juego Favorito",
+        "value": "",
+        "options":[ 
+            {
+                "id": 1,
+                "label": "Super Smash"
+            }, 
+            {
+                "id": 2,
+                "label": "Metal Gear"
+            }, 
+            {
+                "id":3,
+                "label":"Resident Evil"
+            }],
+        "validations": [
+            {
+                "type": "required"
+            }
+        ]
+    }
+]

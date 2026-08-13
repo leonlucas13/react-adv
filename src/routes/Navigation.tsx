@@ -1,14 +1,17 @@
 import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom'
 import logo from '../logo.svg'
 
-import RegisterPage from '../pages/RegisterPage'
+
 
 import { 
+  RegisterPage,
+  RegisterFormikPage,
   FormikAbstraction ,
   FormikBasicPage ,
   FormikComponents ,
-  FormikYupPage
- } from "../pages";
+  FormikYupPage,
+  DynamikForm
+ } from "../03-forms/pages";
 
 export const Navigation = () => {
   return (
@@ -30,6 +33,9 @@ export const Navigation = () => {
               <NavLink to="/register" className={({ isActive }) => isActive ? 'nav-active' : ''}>Register Page</NavLink>
             </li>
             <li>
+              <NavLink to="/register-formik" className={({ isActive }) => isActive ? 'nav-active' : ''}>Register Formic Page</NavLink>
+            </li>
+            <li>
               <NavLink to="/formik-basic" className={({ isActive }) => isActive ? 'nav-active' : ''}>Formik Basic</NavLink>
             </li>
             <li>
@@ -41,6 +47,9 @@ export const Navigation = () => {
             <li>
               <NavLink to="/formik-abstraction" className={({ isActive }) => isActive ? 'nav-active' : ''}>Formik Abstraction</NavLink>
             </li>
+            <li>
+              <NavLink to="/dynamik-form" className={({ isActive }) => isActive ? 'nav-active' : ''}>Dynamik Form</NavLink>
+            </li>
           </ul>
         </nav>
 
@@ -48,10 +57,12 @@ export const Navigation = () => {
           <Route path="/about" element={<h1>About</h1>} />
           <Route path="/users" element={<h1>Users</h1>} />
           <Route path="/register" element={<RegisterPage/>} />
+          <Route path="/register-formik" element={<RegisterFormikPage/>} />
           <Route path="/formik-basic" element={<FormikBasicPage/>} />
           <Route path="/formik-yup" element={<FormikYupPage/>} />
           <Route path="/formik-components" element={<FormikComponents/>} />
           <Route path="/formik-abstraction" element={<FormikAbstraction/>} />
+          <Route path="/dynamik-form" element={<DynamikForm/>} />
           <Route path="/" element={<h1>Home</h1>} />
         </Routes>
       </div>

@@ -1,9 +1,9 @@
 import { Formik, Form } from 'formik'
 import * as Yup from 'yup'
 
-import MyTextInput from '../03-forms/components/MyTextInput'
-import MySelect from '../03-forms/components/MySelect';
-import MyCheckbox from '../03-forms/components/MyCheckbox';
+import MyTextInput from '../components/MyTextInput'
+import MySelect from '../components/MySelect';
+import MyCheckbox from '../components/MyCheckbox';
 import '../styles/styles.css'
 
 export const FormikAbstraction = () => {
